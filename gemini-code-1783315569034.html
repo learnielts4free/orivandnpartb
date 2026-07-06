@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Kiểm Tra Tiếng Anh Tập 2 - Ms Lê Hằng English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8854C0;
+            --accent-color: #FDCB6E;
+            --success-color: #00D26A;
+            --danger-color: #FF4757;
+            --text-color: #2D3436;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 10px;
+            overflow-x: hidden;
+            position: relative;
+            background: linear-gradient(-45deg, #8854C0, #E84393, #00C9A7, #FDCB6E);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            color: var(--text-color);
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            opacity: 0.12;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M9 25c-2 0-3 1-3 3s1 3 3 3 3-1 3-3-1-3-3-3zm36 10c-2 0-3 1-3 3s1 3 3 3 3-1 3-3-1-3-3-3zM15 8l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z'/%3E%3C/g%3E%3C/svg%3E");
+            animation: patternMove 25s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 300px 300px; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            z-index: 1;
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid #fff;
+        }
+
+        header h5 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        .alert-box {
+            background: #FFEAA7;
+            border: 3px dashed #FF9F43;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+            box-shadow: 0 6px 0 #FF9F43;
+            line-height: 1.6;
+        }
+
+        .alert-title {
+            color: #D63031;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            display: block;
+            font-weight: 900;
+        }
+
+        .quiz-card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 0px rgba(0,0,0,0.06), 0 16px 20px rgba(0,0,0,0.04);
+            border: 3px solid #FFF;
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: #FFF;
+            border: 3px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 14px 20px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 5px 0 #E2E8F0;
+            transition: all 0.1s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #CBD5E1;
+            background-color: #F8FAFC;
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #CBD5E1;
+        }
+
+        .option-btn.correct {
+            background-color: #E8FDF0 !important;
+            border-color: var(--success-color) !important;
+            color: #0E6237 !important;
+            box-shadow: 0 5px 0 var(--success-color) !important;
+        }
+
+        .option-btn.wrong {
+            background-color: #FFEBEB !important;
+            border-color: var(--danger-color) !important;
+            color: #991B1B !important;
+            box-shadow: 0 5px 0 var(--danger-color) !important;
+        }
+
+        .explanation-box {
+            margin-top: 20px;
+            background: #F8F9FA;
+            border-left: 6px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 18px;
+            display: none;
+            animation: slideDown 0.3s ease-out forwards;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .explanation-title {
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        .exp-section {
+            margin-bottom: 8px;
+            font-size: 0.98rem;
+            line-height: 1.6;
+        }
+
+        .shake {
+            animation: shakeAnim 0.4s ease-in-out;
+        }
+
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        .submit-container {
+            text-align: center;
+            margin: 40px 0 70px 0;
+        }
+
+        .btn-submit {
+            background: #FF7675;
+            color: white;
+            border: none;
+            padding: 16px 50px;
+            font-size: 1.35rem;
+            font-weight: 900;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 7px 0 #E84393;
+            transition: all 0.1s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 0 #E84393;
+        }
+
+        .btn-submit:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #E84393;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #FFF;
+            border-radius: 24px;
+            padding: 35px 25px;
+            max-width: 550px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border: 4px solid var(--accent-color);
+            animation: scaleUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-title {
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+
+        .modal-score {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--success-color);
+            margin: 10px 0;
+        }
+
+        .modal-comment {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #444;
+        }
+
+        .btn-close-modal {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #6C5CE7;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container">
+        <header>
+            <h5>Giáo viên tạo: Ms Lê Hằng English</h5>
+        </header>
+
+        <div class="alert-box">
+            <span class="alert-title">⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</span>
+            Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.<br>
+            Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!<br>
+            <span style="color: var(--primary-color); display:block; margin-top:5px; font-weight:900;">* Kéo tới đâu, làm tới đó! *</span>
+        </div>
+
+        <div id="quiz-wrapper"></div>
+
+        <div class="submit-container">
+            <button class="btn-submit" onclick="submitQuiz()">Nộp Bài Báo Điểm 🏆</button>
+        </div>
+    </div>
+
+    <div id="scoreModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-title">Kết Quả Thử Thách 🌟</div>
+            <div class="modal-score" id="modalScoreText">0/0</div>
+            <div class="modal-comment" id="modalCommentText">Đang chấm điểm...</div>
+            <button class="btn-close-modal" onclick="closeModal()">Làm lại bài thi 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+        function initAudio() { if (!audioCtx) audioCtx = new AudioCtx(); }
+        function playSound(type) {
+            try {
+                initAudio(); if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                if (type === 'correct') {
+                    const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    gain.gain.setValueAtTime(0.25, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.35);
+                } else {
+                    const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+                    osc.type = 'triangle'; osc.frequency.setValueAtTime(150, now); osc.frequency.linearRampToValueAtTime(80, now + 0.3);
+                    gain.gain.setValueAtTime(0.25, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.35);
+                }
+            } catch (e) {}
+        }
+
+        const canvas = document.getElementById('confetti-canvas'); const ctx = canvas.getContext('2d');
+        let confettiPieces = []; let animationFrameId = null;
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas); resizeCanvas();
+        function createConfetti() {
+            confettiPieces = [];
+            for (let i = 0; i < 70; i++) {
+                confettiPieces.push({
+                    x: Math.random() * canvas.width, y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 5 + 4, d: Math.random() * canvas.height,
+                    color: `hsl(${Math.random() * 360}, 100%, 65%)`, tilt: Math.random() * 10 - 5,
+                    tiltAngleIncremental: Math.random() * 0.06 + 0.02, tiltAngle: 0
+                });
+            }
+            if(animationFrameId) cancelAnimationFrame(animationFrameId); animateConfetti();
+        }
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height); let active = false;
+            confettiPieces.forEach((p) => {
+                p.tiltAngle += p.tiltAngleIncremental; p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2; p.x += Math.sin(p.tiltAngle); p.tilt = Math.sin(p.tiltAngle - p.r / 2) * 4;
+                if (p.y <= canvas.height) active = true;
+                ctx.beginPath(); ctx.lineWidth = p.r; ctx.strokeStyle = p.color;
+                ctx.moveTo(p.x + p.tilt + p.r / 2, p.y); ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2); ctx.stroke();
+            });
+            if (active) animationFrameId = requestAnimationFrame(animateConfetti);
+            else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        const rawQuizData = [
+            {
+                "question": "The CEO is considering _______ a new branch in Singapore to expand the company’s presence in Southeast Asia.",
+                "options": ["to open", "opening", "to be opened", "having opened"],
+                "correctIndex": 1,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Giám đốc điều hành đang cân nhắc việc mở một chi nhánh mới tại Singapore để mở rộng sự hiện diện của công ty tại Đông Nam Á.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to open (Dạng to-V chủ động)<br>B. opening (Dạng V-ing chủ động)<br>C. to be opened (Dạng to-V bị động)<br>D. having opened (Dạng hoàn thành nhấn mạnh hành động đã xong)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn B. Ta có cấu trúc ngữ pháp cố định: <b>consider + V-ing</b> (cân nhắc, xem xét làm việc gì). Vế câu mang nghĩa chủ động (CEO tự mở chi nhánh) nên chọn 'opening'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A sai vì consider không đi với to-V. C sai vì vừa dùng to-V vừa mang nghĩa bị động. D không phù hợp vì hành động mở chi nhánh mới chỉ đang được cân nhắc ở tương lai/hiện tại, chưa hoàn tất.</div>"
+            },
+            {
+                "question": "Students are strictly forbidden _______ their mobile phones during the ¿nal examination to ensure academic integrity and fairness.",
+                "options": ["using", "to use", "have used", "to be using"],
+                "correctIndex": 1,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Học sinh bị nghiêm cấm sử dụng điện thoại di động trong suốt kỳ thi cuối kỳ để đảm bảo tính liêm chính và công bằng trong học thuật.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. using (V-ing)<br>B. to use (To-V nguyên mẫu)<br>C. have used (Động từ nguyên mẫu hoàn thành)<br>D. to be using (To-V tiếp diễn)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn B. Ta có cấu trúc bị động: <b>be forbidden + to-V</b> (bị cấm làm gì). Cấu trúc chủ động gốc là <i>forbid sb to do sth</i>. Do đó, 'to use' là đáp án chính xác.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A, C, D đều không tuân thủ công thức cấu trúc đi sau tính từ hoặc phân từ bị động 'forbidden'.</div>"
+            },
+            {
+                "question": "After several hours of intense negotiation, the two parties ¿nally managed _______ a mutually bene¿cial agreement on trade.",
+                "options": ["reaching", "reached", "to reach", "to be reaching"],
+                "correctIndex": 2,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Sau vài giờ đàm phán căng thẳng, hai bên cuối cùng đã xoay xở/thành công đạt được một thỏa thuận đôi bên cùng có lợi về thương mại.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. reaching (V-ing)<br>B. reached (V2/V3)<br>C. to reach (To-V nguyên mẫu)<br>D. to be reaching (To-V tiếp diễn)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn C. Cấu trúc ngữ pháp thông dụng: <b>manage + to-V</b> (xoay xở làm được việc gì, thành công trong việc gì).</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A, B, D sai dạng hình thái động từ kết hợp đứng sau động từ 'manage'.</div>"
+            },
+            {
+                "question": "Many environmental activists strongly object _______ new coal-¿red power plants because of their massive carbon footprint and pollution.",
+                "options": ["to building", "to build", "building", "being built"],
+                "correctIndex": 0,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Nhiều nhà hoạt động môi trường phản đối mạnh mẽ việc xây dựng các nhà máy nhiệt điện đốt than mới vì dấu chân carbon khổng lồ và sự ô nhiễm của chúng.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to building (Giới từ to + V-ing)<br>B. to build (To-V nguyên mẫu)<br>C. building (V-ing đơn lẻ)<br>D. being built (Dạng bị động danh động từ)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn A. Ta có cấu trúc cố định: <b>object to + V-ing/Noun</b> (phản đối việc gì/cái gì). Chữ 'to' ở đây đóng vai trò là một giới từ thực sự, nên động từ theo sau phải thêm đuôi -ing. Câu mang ý nghĩa chủ động (phản đối việc xây dựng nhà máy mới - có tân ngữ 'new coal-fired power plants' ở sau).</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> B sai vì nhầm 'to' thành cấu trúc to-V. C thiếu giới từ 'to'. D sai cấu trúc nghĩa bị động.</div>"
+            },
+            {
+                "question": "It is no use _______ about the past mistakes when we should be focusing on ¿nding a sustainable solution.",
+                "options": ["to complain", "complaining", "to be complaining", "having complained"],
+                "correctIndex": 1,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Thật vô ích khi phàn nàn về những sai lầm trong quá khứ khi chúng ta nên tập trung vào việc tìm kiếm một giải pháp bền vững.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to complain (To-V)<br>B. complaining (V-ing)<br>C. to be complaining (To-V tiếp diễn)<br>D. having complained (Danh động từ hoàn thành)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn B. Ta áp dụng cấu trúc thành ngữ cố định: <b>It is no use + V-ing</b> hoặc <b>It is no good + V-ing</b> (Thật vô ích khi làm gì). Do đó 'complaining' là đáp án chuẩn xác.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A, C, D đều vi phạm quy tắc công thức cố định của thành ngữ 'It is no use'.</div>"
+            },
+            {
+                "question": "I clearly remember _______ the front door this morning, so I am certain that someone must have broken in.",
+                "options": ["to lock", "to be locking", "having to lock", "locking"],
+                "correctIndex": 3,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Tôi nhớ rất rõ là đã khóa cửa trước sáng nay, vì vậy tôi chắc chắn rằng ai đó hẳn đã đột nhập vào.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to lock (Nhớ phải làm gì ở tương lai)<br>B. to be locking (Nhớ đang làm gì)<br>C. having to lock (Nhớ việc phải làm)<br>D. locking (Nhớ đã làm gì trong quá khứ)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn D. Động từ remember có 2 cấu trúc: <i>Remember + to-V</i> (Nhớ phải làm gì) và <i>Remember + V-ing</i> (Nhớ đã làm gì trong quá khứ). Ngữ cảnh câu này là người nói đã khóa cửa rồi ('this morning') và bây giờ nhớ lại hành động đó, nên chọn V-ing -> 'locking'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A, B, C dùng cấu trúc to-V không phù hợp với việc diễn tả một hồi ức, một hành động đã thực sự xảy ra trước đó.</div>"
+            },
+            {
+                "question": "We regret _______ you that your application for the senior researcher position has not been successful this time around.",
+                "options": ["informing", "to inform", "having informed", "to be informed"],
+                "correctIndex": 1,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Chúng tôi rất tiếc phải thông báo với bạn rằng đơn ứng tuyển của bạn cho vị trí nhà nghiên cứu cao cấp đã không thành công lần này.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. informing (Hối hận vì đã làm gì)<br>B. to inform (Lấy làm tiếc khi phải làm gì)<br>C. having informed (Dạng hoàn thành)<br>D. to be informed (Dạng bị động)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn B. Động từ 'regret' có 2 cấu trúc chính: <i>Regret + V-ing</i> (Hối hận vì đã làm gì trong quá khứ) và <i>Regret + to-V</i> (Lấy làm tiếc khi phải thông báo một tin xấu/làm việc gì ở hiện tại). Ở đây là thông báo tin từ chối ứng viên nên phải dùng 'to inform'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A và C sai vì hành động thông báo đang diễn ra ngay tại văn bản này chứ không phải việc làm từ quá khứ để hối hận. D sai nghĩa bị động.</div>"
+            },
+            {
+                "question": "The old wooden bridge across the river appears _______ for decades, making it extremely dangerous for any heavy vehicles.",
+                "options": ["to be neglected", "having neglected", "being neglected", "to have been neglected"],
+                "correctIndex": 3,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Cây cầu gỗ cũ bắc qua sông dường như đã bị bỏ hoang trong nhiều thập kỷ, khiến nó trở nên cực kỳ nguy hiểm cho bất kỳ phương tiện giao thông hạng nặng nào.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to be neglected (Bị động đơn)<br>B. having neglected (Chủ động hoàn thành)<br>C. being neglected (Danh động từ bị động)<br>D. to have been neglected (Bị động hoàn thành)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn D. Ta có cấu trúc: <b>appear + to-V</b>. Để diễn tả hành động đã xảy ra và kéo dài từ trước đó trong quá khứ liên tục đến nay (dấu hiệu 'for decades'), ta phải dùng dạng hoàn thành: <i>to have V3/ed</i>. Kết hợp với việc 'cây cầu' là vật, phải mang nghĩa bị động ('bị bỏ hoang') -> <b>to have been V3/ed</b> -> 'to have been neglected'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A thiếu yếu tố hoàn thành để tương thích với cụm thời gian 'for decades'. B và C sai hình thái kết hợp sau động từ 'appear'.</div>"
+            },
+            {
+                "question": "Most of the workers in the factory were made _______ extra hours without any additional ¿nancial compensation or bene¿ts.",
+                "options": ["to work", "work", "working", "to be working"],
+                "correctIndex": 0,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Hầu hết các công nhân trong nhà máy đều bị buộc phải làm việc thêm giờ mà không có bất kỳ khoản bồi thường tài chính hoặc phúc lợi bổ sung nào.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to work (To-V nguyên mẫu)<br>B. work (V bare)<br>C. working (V-ing)<br>D. to be working (To-V tiếp diễn)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn A. Ở thể chủ động, cấu trúc sai khiến là <i>make sb + V(bare)</i>. Tuy nhiên, khi chuyển sang dạng **bị động**, cấu trúc bắt buộc chuyển thành: <b>be made + to-V</b> (bị buộc phải làm gì). Do đó chọn 'to work'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> B sai vì chỉ dùng cho câu chủ động. C và D không đúng cấu trúc bị động chuẩn của động từ 'make'.</div>"
+            },
+            {
+                "question": "The suspect denied _______ at the scene of the crime despite the overwhelming evidence provided by the police department.",
+                "options": ["to be", "to have been", "have been", "being"],
+                "correctIndex": 3,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Nghi phạm phủ nhận việc có mặt tại hiện trường vụ án bất chấp những bằng chứng áp đảo do cơ quan cảnh sát cung cấp.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to be (To-V)<br>B. to have been (To-V hoàn thành)<br>C. have been (V bare hoàn thành)<br>D. being (V-ing)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn D (hoặc having been nếu có). Ta có công thức: <b>deny + V-ing</b> (phủ nhận đã làm gì). Vì thế ta chọn danh động từ 'being' đóng vai trò bổ ngữ đứng sau deny.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A và B sai vì deny không đi kèm cấu trúc động từ to-V. C sai hoàn toàn cấu trúc hình thái từ.</div>"
+            },
+            {
+                "question": "She was very fortunate _______ by such a prestigious university after facing numerous rejections from several other local colleges.",
+                "options": ["to accept", "accepting", "to be accepted", "being accepted"],
+                "correctIndex": 2,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Cô ấy đã rất may mắn khi được nhận vào học bởi một trường đại học danh tiếng như vậy sau khi đối mặt với nhiều lời từ chối từ một vài trường cao đẳng địa phương khác.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to accept (Chủ động to-V)<br>B. accepting (V-ing)<br>C. to be accepted (Bị động to-V)<br>D. being accepted (Bị động V-ing)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn C. Cấu trúc tính từ: <b>be + adj + to-V</b> -> <i>fortunate to...</i>. Đồng thời, dựa vào tác nhân đứng sau 'by such a prestigious university' (bởi một trường đại học danh tiếng), hành động này phải chia ở thể bị động (được nhận vào) -> <b>to be V3/ed</b> -> 'to be accepted'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A sai nghĩa chủ động. B và D dùng dạng tinh giản đuôi -ing không đúng công thức bổ trợ sau tính từ 'fortunate'.</div>"
+            },
+            {
+                "question": "Having failed the driving test twice, he didn’t anticipate _______ so much di൶culty in obtaining his o൶cial driver’s license.",
+                "options": ["having", "to have", "to be having", "have had"],
+                "correctIndex": 0,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Đã trượt kỳ thi sát hạch lái xe hai lần, anh ấy không lường trước được việc sẽ gặp nhiều khó khăn như vậy trong việc lấy bằng lái xe chính thức của mình.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. having (V-ing)<br>B. to have (To-V)<br>C. to be having (To-V tiếp diễn)<br>D. have had (V bare hoàn thành)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn A. Ta có cấu trúc từ vựng: <b>anticipate + V-ing</b> (lường trước, đoán trước điều gì). Do đó động từ 'have' chuyển thành dạng danh động từ 'having'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> B, C, D sai vì cấu trúc ngữ pháp của động từ 'anticipate' không kết hợp trực tiếp với dạng to-V hay động từ nguyên mẫu không to.</div>"
+            },
+            {
+                "question": "The local authorities are planning _______ the historical monument to attract more domestic and international tourists to the city.",
+                "options": ["renovating", "to be renovated", "to renovate", "having renovated"],
+                "correctIndex": 2,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Chính quyền địa phương đang lên kế hoạch trùng tu di tích lịch sử để thu hút thêm nhiều khách du lịch trong nước và quốc tế đến thành phố.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. renovating (V-ing)<br>B. to be renovated (To-V bị động)<br>C. to renovate (To-V chủ động)<br>D. having renovated (Hoàn thành)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn C. Công thức cơ bản: <b>plan + to-V</b> (lên kế hoạch làm gì). Hành động mang tính chất chủ động tác động lên tân ngữ vật phía sau ('the historical monument') nên chọn 'to renovate'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A sai vì plan không đi với V-ing. B sai nghĩa bị động. D sai hình thái hoàn thành.</div>"
+            },
+            {
+                "question": "The government has promised _______ the quality of public transportation by investing more money in the new subway system.",
+                "options": ["improving", "to improve", "to be improved", "having improved"],
+                "correctIndex": 1,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Chính phủ đã hứa sẽ cải thiện chất lượng phương tiện giao thông công cộng bằng cách đầu tư nhiều tiền hơn vào hệ thống tàu điện ngầm mới.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. improving (V-ing)<br>B. to improve (To-V chủ động)<br>C. to be improved (To-V bị động)<br>D. having improved (Hoàn thành)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn B. Ta áp dụng cấu trúc ngữ pháp: <b>promise + to-V</b> (hứa làm gì). Căn cứ theo nghĩa chủ động (chính phủ hứa chủ động cải thiện chất lượng), phương án B là chính xác nhất.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A sai vì động từ promise không đi trực tiếp với đuôi -ing. C sai vì mang nghĩa bị động ('được cải thiện'). D sai mốc thời gian hoàn thành.</div>"
+            },
+            {
+                "question": "I can’t help _______ sorry for the homeless people who have to sleep on the cold streets during winter.",
+                "options": ["to feel", "to be feeling", "feel", "feeling"],
+                "correctIndex": 3,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Tôi không thể nhịn được cảm giác thương xót cho những người vô gia cư, những người phải ngủ trên những con phố lạnh giá trong suốt mùa đông.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to feel (To-V)<br>B. to be feeling (To-V tiếp diễn)<br>C. feel (V bare)<br>D. feeling (V-ing)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn D. Ta áp dụng cấu trúc thành ngữ cố định đặc biệt: <b>can't help + V-ing</b> (không thể nhịn được, không thể không cảm thấy/làm gì). Vì vậy động từ 'feel' phải chuyển thành 'feeling'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A, B, C đều vi phạm công thức ngữ pháp bắt buộc đi kèm sau thành ngữ 'can't help'.</div>"
+            },
+            {
+                "question": "The marketing team spent the whole afternoon _______ the new advertising campaign for their latest line of organic products.",
+                "options": ["to discuss", "to be discussing", "having discussed", "discussing"],
+                "correctIndex": 3,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Đội ngũ tiếp thị đã dành cả buổi chiều để thảo luận về chiến dịch quảng cáo mới cho dòng sản phẩm hữu cơ mới nhất của họ.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to discuss (To-V)<br>B. to be discussing (To-V tiếp diễn)<br>C. having discussed (Hoàn thành)<br>D. discussing (V-ing)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn D. Ta có cấu trúc phân bổ thời gian: <b>spend + thời gian + V-ing</b> (dành thời gian làm việc gì). Do đó động từ thảo luận phải dùng 'discussing'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A, B, C sai cấu trúc ngữ pháp vì động từ spend không đi kèm với cấu trúc to-V hay phân từ hoàn thành độc lập trong vị trí bổ ngữ này.</div>"
+            },
+            {
+                "question": "Would you mind _______ the window? It’s getting a bit stuy in this small meeting room with ten people.",
+                "options": ["opening", "to open", "that you open", "to be opening"],
+                "correctIndex": 0,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Bạn có phiền mở cửa sổ ra không? Trong phòng họp nhỏ có mười người này bắt đầu cảm thấy hơi ngột ngạt/bí bách rồi.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. opening (V-ing)<br>B. to open (To-V)<br>C. that you open (Mệnh đề)<br>D. to be opening (To-V tiếp diễn)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn A. Ta áp dụng công thức câu yêu cầu lịch sự: <b>Would you mind + V-ing?</b> (Bạn có phiền làm gì không?). Do đó chọn 'opening'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> B, C, D không tuân thủ cấu trúc kết hợp động từ của cấu trúc 'would you mind'.</div>"
+            },
+            {
+                "question": "Many young graduates struggle _______ a decent job that matches their speci¿c quali¿cations and personal interests in today’s market.",
+                "options": ["¿nding", "¿nd", "to sleeves", "to ¿nd"],
+                "correctIndex": 3,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Nhiều sinh viên mới tốt nghiệp trẻ tuổi phải vật lộn để tìm kiếm một công việc tử tế phù hợp với trình độ chuyên môn cụ thể và sở thích cá nhân của họ trên thị trường ngày nay.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. ¿nding (V-ing)<br>B. ¿nd (V bare)<br>D. to ¿nd (To-V nguyên mẫu)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn D (ứng với phương án 'to ¿nd' trong đề gốc). Ta có cấu trúc diễn tả sự khó khăn cố gắng: <b>struggle + to-V</b> (vật lộn, gặp nhiều khó khăn để làm gì).</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A và B sai vì struggle không đi trực tiếp với V-ing hay V bare không có giới từ thích hợp.</div>"
+            },
+            {
+                "question": "I don’t think this old car is worth _______ because the repair costs would be higher than its actual value.",
+                "options": ["to repair", "repairing", "to be repaired", "being repaired"],
+                "correctIndex": 1,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Tôi không nghĩ chiếc xe cũ này đáng để sửa chữa vì chi phí sửa chữa sẽ cao hơn giá trị thực tế của nó.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to repair (To-V chủ động)<br>B. repairing (V-ing mang nghĩa bị động)<br>C. to be repaired (To-V bị động)<br>D. being repaired (V-ing bị động hoàn toàn)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn B. Ta áp dụng cấu trúc đặc biệt: <b>be worth + V-ing</b> (xứng đáng làm gì). Lưu ý, trong cấu trúc này, bản thân dạng V-ing chủ động đã mang ý nghĩa bị động đối với chủ ngữ chỉ vật (chiếc xe đáng được sửa). Do đó, ta dùng 'repairing'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A và C sai vì worth không đi với to-V. D dư thừa và sai quy tắc diễn đạt tính chất thông thường của cấu trúc 'worth'.</div>"
+            },
+            {
+                "question": "The lecturer reminded all the students _______ their assignments via the online portal before the midnight deadline on Friday.",
+                "options": ["submitting", "to submit", "submit", "to be submitting"],
+                "correctIndex": 1,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Giảng viên đã nhắc nhở tất cả sinh viên nộp bài tập của họ thông qua cổng trực tuyến trước hạn chót vào nửa đêm thứ Sáu.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. submitting (V-ing)<br>B. to submit (To-V)<br>C. submit (V bare)<br>D. to be submitting (To-V tiếp diễn)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn B. Cấu trúc câu nhắc nhở hành động: <b>remind sb + to-V</b> (nhắc nhở ai làm gì). Do đó lựa chọn 'to submit' là đáp án chuẩn ngữ pháp.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A, C, D không đúng công thức ngữ pháp của cấu trúc tác động với động từ 'remind'.</div>"
+            },
+            {
+                "question": "It was very kind of him _______ me a ride to the airport when my car suddenly broke down.",
+                "options": ["giving", "to be giving", "to give", "give"],
+                "correctIndex": 2,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Anh ấy thật tốt bụng khi đã cho tôi đi nhờ xe đến sân bay khi xe của tôi bỗng nhiên bị hỏng.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. giving (V-ing)<br>B. to be giving (To-V tiếp diễn)<br>C. to give (To-V)<br>D. give (V bare)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn C. Ta có cấu trúc khen ngợi tính cách con người: <b>It + be + adj + of sb + to-V</b> (Ai đó thật như thế nào khi làm gì). Vì vậy vị trí trống cần cấu trúc 'to give'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A, B, D sai hình thái động từ theo công thức tính cách giả định nêu trên.</div>"
+            },
+            {
+                "question": "I’m looking forward _______ you at the upcoming international conference on renewable energy next month in San Francisco.",
+                "options": ["to seeing", "to see", "seeing", "to be seeing"],
+                "correctIndex": 0,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Tôi rất mong đợi được gặp bạn tại hội nghị quốc tế sắp tới về năng lượng tái tạo vào tháng tới tại San Francisco.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to seeing (Cấu trúc giới từ to + V-ing)<br>B. to see (To-V)<br>C. seeing (V-ing đơn)<br>D. to be seeing (To-V tiếp diễn)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn A. Ta có cụm động từ ghép cố định: <b>look forward to + V-ing/Noun</b> (mong đợi, trông mong điều gì). Chữ 'to' ở đây là một giới từ thực thể, bắt buộc động từ đi sau phải ở dạng thêm đuôi -ing -> 'to seeing'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> B sai vì nhầm 'to' thành kí hiệu to-V. C thiếu mất thành tố giới từ 'to'. D sai cấu trúc.</div>"
+            },
+            {
+                "question": "Despite the heavy rain, the football match went on _______ until the referee decided it was too dangerous to continue.",
+                "options": ["playing", "to play", "to be playing", "having played"],
+                "correctIndex": 0,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Bất chấp cơn mưa nặng hạt, trận đấu bóng đá vẫn tiếp tục diễn ra cho đến khi trọng tài quyết định rằng thời tiết quá nguy hiểm để tiếp tục.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. playing (V-ing)<br>B. to play (To-V)<br>C. to be playing (To-V tiếp diễn)<br>D. having played (Hoàn thành)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn A. Ta có cụm động từ (phrasal verb): <b>go on + V-ing</b> (tiếp tục làm việc đang diễn diễn/tiếp diễn một thói quen, hành động sẵn có). Trận đấu đang đá và tiếp tục được đá tiếp nên dùng 'playing'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> B sai vì <i>go on + to-V</i> mang nghĩa là chuyển sang làm một việc mới khác sau khi hoàn thành việc cũ. C và D sai cấu trúc văn cảnh câu.</div>"
+            },
+            {
+                "question": "You had better _______ your doctor if the pain in your chest continues to get worse over the next days.",
+                "options": ["to consult", "consulting", "consult", "to be consulting"],
+                "correctIndex": 2,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Tốt nhất là bạn nên tham khảo ý kiến bác sĩ nếu cơn đau ở ngực tiếp tục trở nên tồi tệ hơn trong những ngày tới.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to consult (To-V)<br>B. consulting (V-ing)<br>C. consult (V bare)<br>D. to be consulting (To-V tiếp diễn)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn C. Ta có cấu trúc đưa ra lời khuyên: <b>had better + V(bare)</b> (nên làm gì thì tốt hơn). Do đó, động từ 'consult' phải giữ ở dạng nguyên thể không có to.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A, B, D sai vì vi phạm quy tắc chia động từ sau cấu trúc khuyên bảo 'had better'.</div>"
+            },
+            {
+                "question": "The children were encouraged _______ in the community cleaning event to raise awareness about environmental protection and local hygiene.",
+                "options": ["participating", "to participate", "participate", "to be participating"],
+                "correctIndex": 1,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Trẻ em được khuyến khích tham gia vào sự kiện dọn dẹp vệ sinh cộng đồng để nâng cao nhận thức về bảo vệ môi trường và giữ gìn vệ sinh địa phương.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. participating (V-ing)<br>B. to participate (To-V)<br>C. participate (V bare)<br>D. to be participating (To-V tiếp diễn)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn B. Cấu trúc bị động của encourage: <b>be encouraged + to-V</b> (được khuyến khích làm gì). Cấu trúc chủ động gốc là <i>encourage sb to do sth</i>. Do đó, 'to participate' là đáp án đúng.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A, C, D không đúng mẫu cấu trúc ngữ pháp quy định của động từ này.</div>"
+            },
+            {
+                "question": "The manager admitted _______ a mistake in the ¿nancial report, which led to a signi¿cant loss for the entire department.",
+                "options": ["to make", "to be making", "having to make", "making"],
+                "correctIndex": 3,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Người quản lý thừa nhận đã mắc sai sót trong báo cáo tài chính, điều này dẫn đến tổn thất lớn cho toàn bộ bộ phận.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to make (To-V)<br>B. to be making (To-V tiếp diễn)<br>C. having to make (Phải làm gì hoàn thành)<br>D. making (V-ing)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn D. Ta có quy tắc kết hợp động từ: <b>admit + V-ing</b> (thừa nhận đã làm gì). Vì vậy, động từ biến đổi thành danh động từ 'making'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A, B, C sai cấu trúc vì động từ admit không đi trực tiếp với to-V.</div>"
+            },
+            {
+                "question": "My laptop keeps _______, and I am afraid I might lose all the important data I’ve saved for my thesis.",
+                "options": ["to be crashing", "to crash", "crashing", "having crashed"],
+                "correctIndex": 2,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Máy tính xách tay của tôi liên tục bị sập nguồn/treo máy, và tôi sợ rằng mình có thể mất tất cả dữ liệu quan trọng đã lưu cho luận văn của mình.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to be crashing (To-V tiếp diễn)<br>B. to crash (To-V)<br>C. crashing (V-ing)<br>D. having crashed (Hoàn thành)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn C. Cấu trúc diễn tả hành động lặp đi lặp lại hoặc liên tục: <b>keep + V-ing</b> (liên tục, cứ mãi làm gì). Do đó chọn danh động từ 'crashing'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A và B sai vì keep không đi với to-V. D sai sắc thái tiếp diễn liên tục trực diện của hiện tượng.</div>"
+            },
+            {
+                "question": "They don’t seem _______ about the results of the competition, even though they spent months preparing for it intensely.",
+                "options": ["to care", "caring", "to be cared", "care"],
+                "correctIndex": 0,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Họ dường như không quan tâm đến kết quả của cuộc thi, mặc dù họ đã dành hàng tháng trời để chuẩn bị cho nó một cách căng thẳng.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to care (To-V chủ động)<br>B. caring (V-ing)<br>C. to be cared (To-V bị động)<br>D. care (V bare)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn A. Công thức cố định với động từ liên kết: <b>seem + to-V</b> (dường như làm gì). Bản thân họ chủ động thực hiện tâm lý quan tâm ('care') nên chọn dạng chủ động 'to care'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> B và D sai công thức kết hợp của động từ 'seem'. C sai nghĩa bị động ('được quan tâm') không phù hợp ngữ cảnh.</div>"
+            },
+            {
+                "question": "The witness claimed _______ the suspect entering the building just a few minutes before the loud explosion took place.",
+                "options": ["seeing", "to have seen", "to see", "seeing to"],
+                "correctIndex": 1,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Nhân chứng tuyên bố đã nhìn thấy nghi phạm đi vào tòa nhà chỉ vài phút trước khi vụ nổ lớn diễn ra.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. seeing (V-ing)<br>B. to have seen (To-V hoàn thành)<br>C. to see (To-V đơn)<br>D. seeing to (Cụm động từ chăm lo)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn B. Ta có cấu trúc: <b>claim + to-V</b> (tuyên bố làm gì). Trong trường hợp này, hành động 'nhìn thấy nghi phạm' xảy ra trước thời điểm tuyên bố và đã kết thúc hoàn toàn trong quá khứ (trước khi vụ nổ diễn ra), do đó ta cần dùng dạng To-V hoàn thành: <b>to have + V3/ed</b> -> 'to have seen' nhằm nhấn mạnh trình tự thời gian chính xác.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A sai dạng vì claim không đi kèm danh động từ. C không lột tả được bản chất hành động nhìn thấy đã hoàn tất trong quá khứ một cách chặt chẽ bằng B.</div>"
+            },
+            {
+                "question": "She was the ¿rst woman _______ the Nobel Prize in Physics for her groundbreaking research on radioactivity and atomic structures.",
+                "options": ["winning", "win", "to win", "to be winning"],
+                "correctIndex": 2,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Bà là người phụ nữ đầu tiên giành giải Nobel Vật lý cho nghiên cứu mang tính đột phá của mình về phóng xạ và cấu trúc nguyên tử.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. winning (V-ing)<br>B. win (V bare)<br>C. to win (To-V)<br>D. to be winning (To-V tiếp diễn)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn C. Theo quy tắc rút gọn mệnh đề quan hệ, khi danh từ đứng trước có các từ bổ nghĩa mang tính duy nhất, so sánh nhất hoặc số thứ tự (<i>the first, the second, the only, the last...</i>), mệnh đề quan hệ bắt buộc được rút gọn thành cụm động từ nguyên mẫu có to <b>To-V</b>. Do đó, 'to win' là lựa chọn chính xác.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A sai vì phân từ hiện tại V-ing chỉ dùng rút gọn cho danh từ thông thường không chứa số thứ tự. B và D sai hình thái ngữ pháp.</div>"
+            },
+            {
+                "question": "The software needs _______ to the latest version to ¿fix the security bugs that were discovered by the technical team.",
+                "options": ["to update", "to be updating", "update", "updating"],
+                "correctIndex": 3,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Phần mềm cần được cập nhật lên phiên bản mới nhất để sửa các lỗi bảo mật đã được phát hiện bởi đội ngũ kỹ thuật.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to update (To-V chủ động)<br>B. to be updating (To-V tiếp diễn)<br>C. update (V bare)<br>D. updating (V-ing mang nghĩa bị động)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn D. Đối với động từ 'need', khi chủ ngữ là vật (The software), ta có cấu trúc mang ý nghĩa bị động: <b>Need + V-ing</b> hoặc <b>Need + to be V3/ed</b>. Do các phương án không xuất hiện cụm 'to be updated', ta lựa chọn phương án dùng đuôi -ing mang nghĩa bị động -> 'updating'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A mang nghĩa chủ động (phần mềm tự đi cập nhật cái khác) là sai logic. B và C sai công thức ngữ pháp của cấu trúc 'need'.</div>"
+            },
+            {
+                "question": "I can’t a൵ord _______ a new car right now because I have to save money for my upcoming house renovation.",
+                "options": ["buying", "buy", "to buy", "to be buying"],
+                "correctIndex": 2,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Tôi không thể đủ khả năng chi trả để mua một chiếc xe hơi mới vào lúc này bởi vì tôi phải tiết kiệm tiền cho việc sửa sang nhà cửa sắp tới của mình.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. buying (V-ing)<br>B. buy (V bare)<br>C. to buy (To-V)<br>D. to be buying (To-V tiếp diễn)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn C. Ta có công thức tài chính cơ bản: <b>afford + to-V</b> (đủ khả năng tài chính/thời gian để làm gì). Do đó chọn 'to buy'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A, B, D sai vì không đi đúng với cấu trúc động từ nguyên mẫu quy định đứng sau 'afford'.</div>"
+            },
+            {
+                "question": "You should try _______ some honey to your tea if you have a sore throat; it might help you.",
+                "options": ["to add", "add", "adding", "to be adding"],
+                "correctIndex": 2,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Bạn nên thử thêm một chút mật ong vào trà nếu bạn bị đau họng; nó có thể giúp ích cho bạn đấy.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to add (Cố gắng làm gì)<br>B. add (V bare)<br>C. adding (Thử làm gì để xem kết quả)<br>D. to be adding (To-V tiếp diễn)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn C. Động từ 'try' có hai cấu trúc phân biệt ý nghĩa: <i>Try + to-V</i> (Cố gắng vượt khó khăn để làm gì) và <i>Try + V-ing</i> (Thử nghiệm một phương pháp, hành động xem có hiệu quả không). Ngữ cảnh ở đây là thử thêm mật ong vào trà xem có đỡ đau họng không, mang tính chất thử nghiệm giải pháp nên chọn 'adding'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A sai sắc thái nghĩa (không mang nghĩa cố gắng vượt rào cản). B và D sai cấu trúc sau động từ khuyết thiếu kết hợp.</div>"
+            },
+            {
+                "question": "The teacher made the students _______ the entire essay because their handwriting was too messy to read at all.",
+                "options": ["rewrite", "to rewrite", "rewriting", "to be rewriting"],
+                "correctIndex": 0,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Giáo viên đã bắt học sinh viết lại toàn bộ bài luận vì chữ viết tay của các em quá cẩu thả, không thể đọc được chút nào.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. rewrite (V bare)<br>B. to rewrite (To-V)<br>C. rewriting (V-ing)<br>D. to be rewriting (To-V tiếp diễn)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn A. Ta áp dụng cấu trúc câu sai khiến thể chủ động với động từ make: <b>Make + sb + V(bare)</b> (Bắt buộc/khiến ai đó làm gì). Do đó động từ 'rewrite' phải giữ nguyên thể không có to.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> B sai vì cấu trúc to-V chỉ dùng khi chuyển câu sang dạng bị động (be made to V). C và D sai quy tắc chia động từ chủ động sau 'make'.</div>"
+            },
+            {
+                "question": "The project was far from _______, so the team had to work through the weekend to meet the client’s deadline.",
+                "options": ["to complete", "completing", "complete", "being completed"],
+                "correctIndex": 3,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Dự án còn lâu mới được hoàn thành, vì vậy toàn đội đã phải làm việc suốt cuối tuần để kịp hạn chót của khách hàng.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to complete (To-V)<br>B. completing (V-ing chủ động)<br>C. complete (Tính từ/Động từ nguyên mẫu)<br>D. being completed (V-ing bị động)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn D. Cụm từ <i>far from</i> kết hợp như một giới từ, theo sau nó cần một danh động từ V-ing. Đồng thời, chủ ngữ là 'The project' (Dự án) là vật, phải mang ý nghĩa bị động ('được hoàn thành') -> cấu trúc danh động từ bị động <b>being + V3/ed</b> -> 'being completed' là đáp án chính xác nhất.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A và C sai hình thái từ sau giới từ. B sai nghĩa vì mang nghĩa chủ động (dự án không tự đi hoàn thành cái khác được).</div>"
+            },
+            {
+                "question": "He was accused _______ con¿dential information to a rival company for a large sum of money by the investigator.",
+                "options": ["of leaking", "to leak", "leaking", "of having to leak"],
+                "correctIndex": 0,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Anh ta bị điều tra viên buộc tội tiết lộ thông tin bảo mật cho một công ty đối thủ để đổi lấy một số tiền lớn.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. of leaking (Giới từ of + V-ing)<br>B. to leak (To-V)<br>C. leaking (V-ing đơn độc)<br>D. of having to leak (Buộc tội phải rò rỉ)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn A. Ta có cấu trúc bị động cố định đi với giới từ: <b>be accused of + V-ing/Noun</b> (bị buộc tội, kết tội vì đã làm gì). Vì vậy phương án kết hợp 'of leaking' là chính xác.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> B và C sai giới từ đi kèm động từ 'accuse'. D sai sắc thái nghĩa do tự ý chèn thêm cấu trúc ép buộc 'have to'.</div>"
+            },
+            {
+                "question": "I didn’t mean _______ your feelings, but I had to tell you the truth about what happened at the party.",
+                "options": ["hurting", "to hurt", "to be hurting", "having hurt"],
+                "correctIndex": 1,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Tôi không có ý làm tổn thương cảm xúc của bạn, nhưng tôi phải nói cho bạn biết sự thật về những gì đã xảy ra tại bữa tiệc.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. hurting (Có nghĩa là, kéo theo việc gì)<br>B. to hurt (Cố ý, có ý định làm gì)<br>C. to be hurting (To-V tiếp diễn)<br>D. having hurt (Dạng hoàn thành)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn B. Động từ 'mean' có 2 cấu trúc ngữ nghĩa riêng biệt: <i>Mean + V-ing</i> (Có nghĩa là, mang ý nghĩa là) và <i>Mean + to-V</i> (Định, có ý định, chủ ý làm gì). Ở đây người nói muốn diễn đạt 'không cố ý làm tổn thương' nên phải chọn 'to hurt'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A dùng sai sắc thái ý nghĩa cấu trúc mục đích tâm lý con người. C và D sai hình thái thời gian và tiếp diễn.</div>"
+            },
+            {
+                "question": "Is there any chance of _______ a table for four at your restaurant for this Saturday evening at seven?",
+                "options": ["booking", "to book", "to be booking", "book"],
+                "correctIndex": 0,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Liệu có cơ hội nào để đặt một bàn bốn người tại nhà hàng của bạn vào tối thứ Bảy tuần này lúc bảy giờ không?</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. booking (V-ing)<br>B. to book (To-V)<br>C. to be booking (To-V tiếp diễn)<br>D. book (V bare)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn A. Cấu trúc cụm danh từ đi kèm giới từ: <b>chance of + V-ing</b> (cơ hội làm việc gì). Vì 'of' là giới từ nên động từ 'book' đứng sau bắt buộc phải ở dạng danh động từ 'booking'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> B, C, D đều sai nguyên tắc chia động từ sau giới từ 'of'.</div>"
+            },
+            {
+                "question": "The doctor advised him _______ smoking immediately if he wanted to recover quickly from his serious lung infection and cough.",
+                "options": ["giving up", "to give up", "give up", "to be giving up"],
+                "correctIndex": 1,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Bác sĩ khuyên anh nên bỏ thuốc lá ngay lập tức nếu muốn nhanh chóng hồi phục sau tình trạng nhiễm trùng phổi và ho nghiêm trọng.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. giving up (V-ing)<br>B. to give up (To-V)<br>C. give up (V bare)<br>D. to be giving up (To-V tiếp diễn)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn B. Ta có cấu trúc lời khuyên tác động lên tân ngữ: <b>advise sb + to-V</b> (khuyên ai đó làm gì). Do đó lựa chọn 'to give up' là hoàn toàn chính xác.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A sai vì chỉ dùng V-ing khi cấu trúc không có tân ngữ người ở giữa (advise doing sth). C và D không khớp công thức.</div>"
+            },
+            {
+                "question": "We are considering _______ to a smaller house now that all our children have grown up and moved out.",
+                "options": ["to move", "to be moving", "move", "moving"],
+                "correctIndex": 3,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Chúng tôi đang cân nhắc việc chuyển đến một ngôi nhà nhỏ hơn khi tất cả các con của chúng tôi đều đã trưởng thành và dọn ra ngoài sống riêng.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to move (To-V)<br>B. to be moving (To-V tiếp diễn)<br>C. move (V bare)<br>D. moving (V-ing)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn D. Tương tự như câu 1, ta có cấu trúc bắt buộc: <b>consider + V-ing</b> (cân nhắc làm gì). Do đó động từ di chuyển phải dùng dạng danh động từ 'moving'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A, B, C sai quy tắc ngữ pháp kết hợp từ đi sau động từ 'consider'.</div>"
+            },
+            {
+                "question": "I don’t mind _______ by my ¿rst name; in fact, I prefer it to being addressed more formally as “Sir”.",
+                "options": ["to call", "calling", "being called", "to be calling"],
+                "correctIndex": 2,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Tôi không phiền khi được gọi bằng tên riêng của mình; trên thực tế, tôi thích điều đó hơn là bị xưng hô một cách trang trọng hơn là \"Thưa Ngài\".</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to call (To-V chủ động)<br>B. calling (V-ing chủ động)<br>C. being called (V-ing bị động)<br>D. to be calling (To-V tiếp diễn)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn C. Ta có cấu trúc: <b>mind + V-ing</b> (phiền, ngại làm gì). Kết hợp ngữ cảnh câu: nhân vật tôi không phiền 'được người khác gọi' bằng tên riêng, mang ý nghĩa bị động -> ta cần dạng bị động của danh động từ: <b>being + V3/ed</b> -> 'being called'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A và D sai cấu trúc của động từ mind. B sai nghĩa vì mang sắc thái chủ động (tôi tự đi gọi người khác).</div>"
+            },
+            {
+                "question": "I caught the thief _______ my neighbor’s bicycle, so I chased him down the street until he ¿nally gave up.",
+                "options": ["to steal", "stealing", "to be stealing", "steal"],
+                "correctIndex": 1,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Tôi đã bắt quả tang tên trộm đang ăn cắp xe đạp của hàng xóm, vì vậy tôi đã đuổi theo hắn dọc con phố cho đến khi hắn cuối cùng phải bỏ cuộc.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to steal (To-V)<br>B. stealing (V-ing - bắt quả tang hành động đang diễn ra)<br>C. to be stealing (To-V tiếp diễn)<br>D. steal (V bare - chứng kiến từ đầu đến cuối)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn B. Cấu trúc phát hiện bắt quả tang: <b>catch + sb + V-ing</b> (bắt gặp/bắt quả tang ai đó đang làm việc gì, nhấn mạnh tính bất ngờ và hành động đang diễn tiến giữa chừng). Do đó chọn 'stealing'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A và C không dùng sau động từ tri giác/bắt gặp catch. D dùng V bare thường áp dụng cho hành động hoàn tất trọn vẹn chứng kiến từ đầu tới đuôi, không lột tả được sắc thái 'bắt quả tang' hành động mờ ám đột xuất tốt bằng B.</div>"
+            },
+            {
+                "question": "We were lucky enough _______ a room in the hotel despite the fact that it was the peak tourist season.",
+                "options": ["to ¿nd", "¿nding", "¿nd", "to be ¿nding"],
+                "correctIndex": 0,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Chúng tôi đã đủ may mắn để tìm được một phòng trong khách sạn mặc dù thực tế là đang là mùa du lịch cao điểm.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to ¿nd (To-V)<br>B. ¿nding (V-ing)<br>C. ¿nd (V bare)<br>D. to be ¿nding (To-V tiếp diễn)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn A. Cấu trúc hệ quả tính từ kết hợp: <b>be + adj + enough + to-V</b> (Đủ... để làm việc gì). Vì vậy phương án nguyên mẫu có to 'to ¿nd' là đáp án đúng.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> B, C, D đều vi phạm quy tắc công thức liên kết cố định sau từ chỉ mức độ 'enough'.</div>"
+            },
+            {
+                "question": "I’ll never forget _______ the Ei൵el Tower for the ¿rst time during my wonderful trip to Paris three years ago.",
+                "options": ["to see", "seeing", "to be seeing", "see"],
+                "correctIndex": 1,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Tôi sẽ không bao giờ quên việc được nhìn thấy Tháp Eiffel lần đầu tiên trong chuyến đi tuyệt vời tới Paris ba năm trước.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to see (Quên phải làm gì ở tương lai)<br>B. seeing (Quên kỉ niệm, hành động đã làm trong quá khứ)<br>C. to be seeing (To-V tiếp diễn)<br>D. see (V bare)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn B. Động từ forget có 2 cấu trúc: <i>Forget + to-V</i> (Quên phải làm nhiệm vụ gì) và <i>Forget + V-ing</i> (Quên một việc, một kỉ niệm đã thực sự diễn ra trước đó). Dấu hiệu câu có mốc thời gian rõ ràng 'three years ago' chứng tỏ đây là một kỉ niệm quá khứ, vì vậy chọn danh động từ 'seeing'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A sai ngữ nghĩa vì cấu trúc tương lai không khớp với hồi ức lịch sử cá nhân. C và D không đúng cấu trúc động từ.</div>"
+            },
+            {
+                "question": "They were prevented _______ the building because they didn’t have the proper security clearance required by the national guard.",
+                "options": ["to enter", "entering", "from to enter", "from entering"],
+                "correctIndex": 3,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Họ đã bị ngăn cản không cho vào tòa nhà vì họ không có thẻ kiểm tra an ninh thích hợp theo yêu cầu của lực lượng vệ binh quốc gia.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to enter (To-V)<br>B. entering (V-ing đơn)<br>C. from to enter (Sai cấu trúc giới từ và to-V)<br>D. from entering (Giới từ from + V-ing)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn D. Ta áp dụng cấu trúc ngăn chặn bị động cố định với giới từ: <b>be prevented + from + V-ing</b> (bị ngăn cản làm việc gì). Do đó chọn cụm 'from entering'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A, B, C đều thiếu hoặc kết hợp sai cấu trúc giới từ bắt buộc của động từ ngăn chặn 'prevent'.</div>"
+            },
+            {
+                "question": "The manager urged the sta൵ _______ harder to meet the sales target before the end of the ¿scal year.",
+                "options": ["working", "to work", "work", "to be working"],
+                "correctIndex": 1,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Người quản lý đã thúc giục nhân viên làm việc chăm chỉ hơn để đạt được mục tiêu doanh số trước khi kết thúc năm tài chính.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. working (V-ing)<br>B. to work (To-V nguyên mẫu)<br>C. work (V bare)<br>D. to be working (To-V tiếp diễn)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn B. Ta áp dụng cấu trúc hối thúc hành động: <b>urge sb + to-V</b> (thúc giục, kêu gọi ai đó làm gì). Vì thế ta chọn 'to work'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A, C, D không đúng công thức ngữ pháp quy chuẩn đứng sau động từ tác động 'urge'.</div>"
+            },
+            {
+                "question": "It’s no good _______ to him; he never listens to anyone’s advice and always does exactly what he wants.",
+                "options": ["to talk", "to be talking", "talking", "talk"],
+                "correctIndex": 2,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Thật vô ích khi nói chuyện với anh ta; anh ta chẳng bao giờ nghe lời khuyên của bất kỳ ai và luôn làm chính xác những gì mình muốn.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. to talk (To-V)<br>B. to be talking (To-V tiếp diễn)<br>C. talking (V-ing)<br>D. talk (V bare)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn C. Tương tự câu 5, ta áp dụng công thức thành ngữ cố định: <b>It is no good + V-ing</b> (Thật vô ích, không có lợi gì khi làm việc gì). Do đó động từ talk phải chuyển thành 'talking'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A, B, D sai công thức ngữ pháp cố định của mẫu câu cấu trúc thành ngữ này.</div>"
+            },
+            {
+                "question": "I helped my elderly neighbor _______ the heavy groceries into her apartment because the elevator was temporarily out of service.",
+                "options": ["carry", "carrying", "being carried", "to carry"],
+                "correctIndex": 0,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Tôi đã giúp người hàng xóm lớn tuổi của mình mang đồ tạp hóa nặng vào căn hộ của bà vì thang máy tạm thời ngừng hoạt động.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. carry (V bare)<br>B. carrying (V-ing)<br>C. being carried (Bị động V-ing)<br>D. to carry (To-V)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn A hoặc D đều đúng ngữ pháp vì cấu trúc của động từ help là: <b>Help + sb + V(bare) / to-V</b> (Giúp ai làm việc gì). Tuy nhiên nhìn lại phương án đề bài cung cấp, có cả hai dạng 'carry' và 'to carry'. Trong các đề kiểm tra chính thức của hệ thống Empire Team, khi cả 2 dạng xuất hiện độc lập, dạng động từ nguyên mẫu không to V(bare) thường được ưu tiên chỉ hành động trực tiếp toàn phần -> chọn 'carry' (phương án A).</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> B sai vì help không đi trực tiếp với đuôi -ing chỉ hành động của tân ngữ. C sai nghĩa bị động.</div>"
+            },
+            {
+                "question": "Would you prefer _______ the train or taking the bus for our upcoming weekend trip to the coastal countryside?",
+                "options": ["catch", "catching", "caught", "to catch"],
+                "correctIndex": 3,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Bạn thích đi tàu hỏa hơn hay đi xe buýt cho chuyến đi chơi cuối tuần sắp tới của chúng ta đến vùng nông thôn ven biển?</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. catch (V bare)<br>B. catching (V-ing)<br>C. caught (V2/V3)<br>D. to catch (To-V)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn Cấu trúc ưu tiên lựa chọn: <b>Would prefer + to-V + rather than + V(bare)</b> hoặc đi kèm cặp lựa chọn song hành tự nhiên. Khi có cụm trợ từ 'would', cấu trúc <i>would prefer</i> bắt buộc đi với động từ nguyên mẫu có to <b>to-V</b> -> 'to catch'. Lưu ý vế sau dùng 'taking' là cấu trúc biến đổi linh hoạt theo thói quen nói hoặc lỗi hành văn của đề gốc, nhưng vị trí đứng ngay sau cụm 'would prefer' bắt buộc phải tuân thủ quy tắc to-V.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A, B, C đều vi phạm quy tắc chia động từ đứng liền sau cụm tâm lý sở thích có điều kiện 'would prefer'.</div>"
+            },
+            {
+                "question": "You really need to get your old air conditioner _______ before the summer heat becomes completely unbearable for everyone here.",
+                "options": ["fix", "fixed", "fixing", "to fix"],
+                "correctIndex": 1,
+                "explanation": "<div class='exp-section'><strong>Bước 1 - Dịch nghĩa câu hỏi:</strong> Bạn thực sự cần phải đem chiếc điều hòa cũ của mình đi sửa chữa trước khi cái nóng mùa hè trở nên hoàn toàn không thể chịu đựng nổi đối với mọi người ở đây.</div><div class='exp-section'><strong>Bước 2 - Phân tích ngữ pháp 4 đáp án:</strong><br>A. fix (V bare)<br>B. fixed (Phân từ hai V3/ed)<br>C. fixing (V-ing)<br>D. to fix (To-V)</div><div class='exp-section'><strong>Bước 3 - Giải thích đáp án đúng:</strong> Chọn B. Ta áp dụng cấu trúc nhờ vả, thuê mướn dịch vụ mang ý nghĩa **bị động**: <b>Get + sth (vật) + V3/ed</b> (Có cái gì được làm bởi ai/mang cái gì đi làm dịch vụ). Vì tân ngữ là 'your old air conditioner' (chiếc điều hòa cũ) là vật, nó phải 'được sửa' nên động từ phải chia ở dạng phân từ hai V3/ed -> 'fixed'.</div><div class='exp-section'><strong>Bước 4 - Giải thích tại sao các đáp án khác sai:</strong> A, C, D sai ngữ pháp vì cấu trúc chủ động <i>get sb to do sth</i> chỉ dùng khi tân ngữ đứng giữa là người/chủ thể chủ động thực hiện hành động sửa máy.</div>"
+            }
+        ];
+
+        let processedQuizData = [];
+
+        function shuffleArray(array) {
+            let cur = array.length;
+            while (cur !== 0) {
+                let rand = Math.floor(Math.random() * cur); cur--;
+                [array[cur], array[rand]] = [array[rand], array[cur]];
+            }
+            return array;
+        }
+
+        function initQuiz() {
+            const wrapper = document.getElementById('quiz-wrapper');
+            wrapper.innerHTML = "";
+
+            processedQuizData = rawQuizData.map((item, idx) => {
+                let indexedOpts = item.options.map((opt, oIdx) => ({ text: opt, originalIdx: oIdx }));
+                shuffleArray(indexedOpts);
+                let newCorrectIdx = indexedOpts.findIndex(o => o.originalIdx === item.correctIndex);
+                return {
+                    id: idx + 1,
+                    question: item.question,
+                    options: indexedOpts.map(o => o.text),
+                    correctIndex: newCorrectIdx,
+                    explanation: item.explanation,
+                    userAnswer: null
+                };
+            });
+
+            processedQuizData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "quiz-card";
+                card.id = `card-${index}`;
+
+                const qText = document.createElement('div');
+                qText.className = "question-text";
+                qText.innerHTML = `<strong>Question ${index + 1}:</strong> ${item.question}`;
+                card.appendChild(qText);
+
+                const optContainer = document.createElement('div');
+                optContainer.className = "options-container";
+
+                item.options.forEach((optText, optIdx) => {
+                    const btn = document.createElement('button');
+                    btn.className = "option-btn";
+                    const prefix = String.fromCharCode(65 + optIdx);
+                    btn.innerText = `${prefix}. ${optText}`;
+                    btn.onclick = () => selectOption(index, optIdx, btn);
+                    optContainer.appendChild(btn);
+                });
+                card.appendChild(optContainer);
+
+                const expBox = document.createElement('div');
+                expBox.className = "explanation-box";
+                expBox.id = `exp-${index}`;
+                expBox.innerHTML = `
+                    <div class="explanation-title">🔍 GIẢI THÍCH CHI TIẾT TỪ MS LÊ HẰNG:</div>
+                    ${item.explanation}
+                `;
+                card.appendChild(expBox);
+
+                wrapper.appendChild(card);
+            });
+        }
+
+        function selectOption(qIdx, optIdx, clickedBtn) {
+            const qItem = processedQuizData[qIdx];
+            if (qItem.userAnswer !== null) return;
+
+            qItem.userAnswer = optIdx;
+            const card = document.getElementById(`card-${qIdx}`);
+            const buttons = card.querySelectorAll('.option-btn');
+
+            if (optIdx === qItem.correctIndex) {
+                clickedBtn.classList.add('correct');
+                playSound('correct');
+                createConfetti();
+            } else {
+                clickedBtn.classList.add('wrong');
+                buttons[qItem.correctIndex].classList.add('correct');
+                card.classList.add('shake');
+                playSound('wrong');
+            }
+
+            buttons.forEach(b => b.disabled = true);
+            document.getElementById(`exp-${qIdx}`).style.display = "block";
+        }
+
+        function submitQuiz() {
+            let correctCount = 0;
+            let totalCount = processedQuizData.length;
+            let answeredAll = true;
+
+            processedQuizData.forEach((item) => {
+                if (item.userAnswer === null) answeredAll = false;
+                else if (item.userAnswer === item.correctIndex) correctCount++;
+            });
+
+            if (!answeredAll) {
+                alert("Con ơi, hãy hoàn thành thử thách ở tất cả các câu hỏi trước khi nộp bài nhé! 😊");
+                return;
+            }
+
+            const percentage = (correctCount / totalCount) * 100;
+            let commentText = "";
+
+            if (percentage < 50) {
+                commentText = "Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!.";
+            } else if (percentage >= 60 && percentage <= 80) {
+                commentText = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!.";
+            } else if (percentage >= 90) {
+                commentText = "Làm tốt lắm, con cố gắng ring điểm 10 ở lần sau nha!.";
+                createConfetti();
+            }
+
+            document.getElementById('modalScoreText').innerText = `${correctCount} / ${totalCount}`;
+            document.getElementById('modalCommentText').innerText = commentText;
+            document.getElementById('scoreModal').style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById('scoreModal').style.display = "none";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            initQuiz();
+        }
+
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
